@@ -1,30 +1,155 @@
-ERC-20-Token-Development-Deployment-on-Ethereum-Sepolia
-An ERC-20 token built with Solidity and OpenZeppelin, developed in Remix IDE and deployed to the Ethereum Sepolia testnet. Features initial minting of 1,000 STK and wallet-to-wallet transfers using MetaMask.
+# Ethereum Smart Contract Projects (Sepolia Testnet)
 
-Deployment Information
+A collection of Solidity smart contracts built in Remix IDE and deployed to the Ethereum Sepolia testnet. Each project explores a different core pattern: token standards, ETH custody, and multi-party payments.
 
-Token Name: Starter Token
+![Solidity](https://img.shields.io/badge/Solidity-0.8.x-363636?logo=solidity)
+![Network](https://img.shields.io/badge/Network-Sepolia-627EEA?logo=ethereum&logoColor=white)
+![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-Contracts-4E5EE4)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-Token Symbol: STK
+## Projects
 
-Initial Supply: 1,000 STK
+| Project | What it demonstrates | Contract | Status |
+|---|---|---|---|
+| [Starter Token (STK)](#1-starter-token-stk--erc-20) | ERC-20 token, initial minting, transfers | [`0x5552...6aeC`](https://testnet.routescan.io/address/0x5552f466657F25d24Ca8CD8734da1079F57A6aeC/contract/11155111/code) | Deployed |
+| [ETH Vault](#2-eth-vault) | Payable functions, balance tracking, ownership | [`0x7F23...A50c`](https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code) | Verified |
+| [Escrow](#3-escrow) | Three-party escrow with fees, deadline and dispute resolution | [`0xA3c6...49f1`](https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code) | Verified (exact match) |
 
-Blockchain: Ethereum
+---
 
-Network: Sepolia Testnet
+## 1. Starter Token (STK) | ERC-20
 
-Contract Address: 0x5552f466657F25d24Ca8CD8734da1079F57A6aeC view on: https://testnet.routescan.io/address/0x5552f466657F25d24Ca8CD8734da1079F57A6aeC/contract/11155111/code
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ETH Vault | Solidity & Ethereum
+An ERC-20 token built with Solidity and OpenZeppelin. It mints an initial supply to the deployer and supports wallet-to-wallet transfers through MetaMask.
 
-Developed and deployed an Ethereum smart contract for ETH deposits, balance tracking and ownership management using Solidity. Explored payable functions, constructors and on-chain contract interactions.
+| | |
+|---|---|
+| **Token name** | Starter Token |
+| **Symbol** | STK |
+| **Initial supply** | 1,000 STK |
+| **Network** | Ethereum Sepolia Testnet |
+| **Contract address** | `0x5552f466657F25d24Ca8CD8734da1079F57A6aeC` |
+| **Explorer** | [View on Routescan](https://testnet.routescan.io/address/0x5552f466657F25d24Ca8CD8734da1079F57A6aeC/contract/11155111/code) |
 
-Technologies: Solidity, Ethereum, Remix IDE, MetaMask.
+**Features**
+- Standard ERC-20 interface built on OpenZeppelin's audited implementation
+- Initial supply minted to the deployer at construction
+- Transfers between wallets, tested with MetaMask
 
-Deployment: view on (https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code)
+**Add to MetaMask:** Import tokens, paste the contract address above, and the symbol (STK) and decimals will fill in automatically.
 
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-escrow-contract
-Deployment Details
+---
 
-https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code
+## 2. ETH Vault
+
+A smart contract for depositing ETH, tracking balances, and managing ownership. It was built to practice payable functions, constructors, and on-chain contract interactions.
+
+| | |
+|---|---|
+| **Network** | Ethereum Sepolia Testnet |
+| **Contract address** | `0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c` |
+| **Explorer** | [View verified source on Etherscan](https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code) |
+
+**Features**
+- Accept ETH deposits through payable functions
+- Track balances on-chain
+- Ownership set in the constructor and enforced on restricted actions
+
+**Tech:** Solidity, Ethereum, Remix IDE, MetaMask
+
+---
+
+## 3. Escrow
+
+A three-party escrow contract. A buyer funds the contract at deployment, and the funds are released to the seller, refunded to the buyer, or settled by an arbiter if the two parties disagree. An optional platform fee is taken from the seller's payout.
+
+| | |
+|---|---|
+| **Network** | Ethereum Sepolia Testnet |
+| **Contract address** | `0xA3c6ead35cB470c390DF5A538225D500289949f1` |
+| **Explorer** | [View verified source on Etherscan](https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code) |
+| **Compiler** | Solidity 0.8.34, optimizer off, EVM version osaka |
+| **Dependencies** | OpenZeppelin `ReentrancyGuard`, `Math` |
+
+### Roles
+
+| Role | Can do |
+|---|---|
+| **Buyer** | Funds the escrow, releases funds to the seller, requests a refund after the deadline, raises a dispute |
+| **Seller** | Receives payment, can raise a dispute before the deadline |
+| **Arbiter** | Resolves disputes in favour of the seller or the buyer |
+| **Fee recipient** | Receives the platform fee when the seller is paid |
+
+### State flow
+
+```mermaid
+stateDiagram-v2
+    [*] --> Funded: deploy with ETH
+    Funded --> Completed: buyer calls releaseFunds()
+    Funded --> Refunded: buyer calls requestRefund() after deadline
+    Funded --> Disputed: buyer or seller calls raiseDispute() before deadline
+    Disputed --> Completed: arbiter resolveDispute(true)
+    Disputed --> Refunded: arbiter resolveDispute(false)
+```
+
+### Functions
+
+| Function | Caller | Description |
+|---|---|---|
+| `releaseFunds()` | Buyer | Pays the seller (minus fee) and pays the fee recipient |
+| `requestRefund()` | Buyer | Refunds the buyer once the deadline has passed |
+| `raiseDispute()` | Buyer or seller | Freezes the escrow before the deadline and calls in the arbiter |
+| `resolveDispute(bool sellerWins)` | Arbiter | Pays the seller or refunds the buyer |
+| `getBalance()` | Anyone | Returns the contract's ETH balance |
+
+### Constructor parameters
+
+| Parameter | Description |
+|---|---|
+| `_buyer` | Buyer address |
+| `_seller` | Seller address (payable) |
+| `_arbiter` | Arbiter address |
+| `_feeRecipient` | Address that receives fees (payable) |
+| `_feePercentage` | Fee in basis points, out of 10,000 (maximum 500, which is 5%) |
+| `_duration` | Seconds until the deadline |
+
+The deployment sends ETH with the constructor, and that amount becomes the escrowed `amount`. The Sepolia deployment uses a 2% fee (200 basis points) and a 7-day deadline (604,800 seconds).
+
+### Safety design
+- **Reentrancy protection:** every function that sends ETH uses OpenZeppelin's `nonReentrant`
+- **Checks-effects-interactions:** state is updated before any ETH is sent
+- **Immutable configuration:** buyer, seller, arbiter, fee recipient, amount, fee and deadline cannot change after deployment
+- **Role separation:** the constructor rejects zero addresses and requires buyer, seller and arbiter to be three different addresses
+- **Capped fee:** the fee is limited to 5% at deployment
+- **Precise math:** the fee uses OpenZeppelin's `Math.mulDiv` to avoid overflow and rounding surprises
+
+### Verification
+The contract was verified on Etherscan with the Standard JSON Input method, because it imports OpenZeppelin files that a single-file upload can't resolve. To reproduce the match, use the same compiler version (0.8.34), optimizer disabled, and EVM version osaka.
+
+---
+
+## Getting Started
+
+### Run any contract in Remix
+1. Open [Remix IDE](https://remix.ethereum.org) and create a new `.sol` file with the contract source.
+2. In the **Solidity Compiler** tab, select the version noted for the project and click **Compile**.
+3. In **Deploy & Run Transactions**, set the environment to **Injected Provider - MetaMask** and switch MetaMask to **Sepolia**.
+4. Enter the constructor arguments, add ETH if the constructor is payable (Escrow), and click **Deploy**.
+
+### Get Sepolia test ETH
+Use a Sepolia faucet such as the [Google Cloud Web3 faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) or the [Alchemy Sepolia faucet](https://www.alchemy.com/faucets/ethereum-sepolia).
+
+## Tech Stack
+
+- **Language:** Solidity
+- **Libraries:** OpenZeppelin Contracts
+- **Tooling:** Remix IDE, MetaMask
+- **Network:** Ethereum Sepolia Testnet
+- **Explorers:** Etherscan, Routescan
+
+## Disclaimer
+
+These contracts are educational projects deployed on a testnet. They have not been professionally audited and should not be used with real funds on mainnet.
+
+## License
+
+MIT
