@@ -14,3 +14,13 @@ Blockchain: Ethereum
 Network: Sepolia Testnet
 
 Contract Address: 0x5552f466657F25d24Ca8CD8734da1079F57A6aeC view on: https://testnet.routescan.io/address/0x5552f466657F25d24Ca8CD8734da1079F57A6aeC/contract/11155111/code
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ETH Vault | Solidity & Ethereum
+
+Developed and deployed an Ethereum smart contract for ETH deposits, balance tracking and ownership management using Solidity. Explored payable functions, constructors and on-chain contract interactions.
+
+Technologies: Solidity, Ethereum, Remix IDE, MetaMask.
+
+Deployment: view on (https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code)
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
