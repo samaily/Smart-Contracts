@@ -24,3 +24,7 @@ Technologies: Solidity, Ethereum, Remix IDE, MetaMask.
 Deployment: view on (https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code)
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+escrow-contract
+Deployment Details
+
+https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code
