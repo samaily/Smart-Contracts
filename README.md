@@ -12,8 +12,8 @@ A collection of Solidity smart contracts built in Remix IDE and deployed to the 
 | Project | What it demonstrates | Contract | Status |
 |---|---|---|---|
 | [Starter Token (STK)](#1-starter-token-stk--erc-20) | ERC-20 token, initial minting, transfers | [`0x5552...6aeC`](https://testnet.routescan.io/address/0x5552f466657F25d24Ca8CD8734da1079F57A6aeC/contract/11155111/code) | Deployed |
-| [ETH Vault](#2-eth-vault) | Payable functions, balance tracking, ownership | [`0x7F23...A50c`](https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code) | Verified |
-| [Escrow](#3-escrow) | Three-party escrow with fees, deadline and dispute resolution | [`0xA3c6...49f1`](https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code) | Verified (exact match) |
+| [ETH Vault](#2-eth-vault) | Payable functions, balance tracking, ownership | [`0x7F23...A50c`](https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code) | Deployed |
+| [Escrow](#3-escrow) | Three-party escrow with fees, deadline and dispute resolution | [`0xA3c6...49f1`](https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code) | Deployed |
 
 ---
 
