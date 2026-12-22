@@ -1,0 +1,8 @@
+[profile.default]
+src = "src"
+libs = ["lib"]
+evm_version = "cancun"
+remappings = ["@openzeppelin/=lib/openzeppelin-contracts/", "forge-std/=lib/forge-std/src/"]
+
+[fuzz]
+runs = 1000
