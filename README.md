@@ -1,7 +1,7 @@
 
 # Ethereum Smart Contract Projects
 
-A collection of Solidity smart contracts. Each project explores a different core pattern: token standards, ETH custody, multi-party payments and NFT trading. The first three were built in Remix IDE and deployed to the Ethereum Sepolia testnet; the NFT marketplace is built and tested with Foundry.
+A collection of Solidity smart contracts. Each project explores a different core pattern: token standards, ETH custody, multi-party payments, NFT trading and crowdfunding. The token, vault, escrow and crowdfunding contracts are deployed to the Ethereum Sepolia testnet using Remix IDE. The NFT marketplace and crowdfunding contracts are tested with Foundry.
 
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.x-363636?logo=solidity)
 ![Network](https://img.shields.io/badge/Network-Sepolia-627EEA?logo=ethereum&logoColor=white)
@@ -16,6 +16,7 @@ A collection of Solidity smart contracts. Each project explores a different core
 | [ETH Vault](#2-eth-vault) | Payable functions, balance tracking, ownership | [`0x7F23...A50c`](https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code) | Deployed |
 | [Escrow](#3-escrow) | Three-party escrow with fees, deadline and dispute resolution | [`0xA3c6...49f1`](https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code) | Deployed |
 | [NFT Marketplace](#4-nft-marketplace) | ERC-721, listings, auctions, royalties, fuzz testing | [Source](./nft-market) | Tested locally, not deployed |
+| [Crowdfunding](#5-crowdfunding) | Goals, deadlines, refunds, contributor voting, fuzz testing | [`0x70eC...0D6e`](https://sepolia.etherscan.io/address/0x70eC86ce6e419dDed203Da368db473482dFd0D6e#code) | Deployed |
 
 ---
 
@@ -153,13 +154,38 @@ See the [project README](./nft-market/README.md) for details.
 
 ---
 
+## 5. Crowdfunding
+
+Raise money towards a goal before a deadline, then let contributors vote on how it is spent. Updated from a tutorial-style Solidity 0.4 contract with help from an AI assistant (Claude).
+
+| | |
+|---|---|
+| **Network** | Ethereum Sepolia Testnet |
+| **CampaignFactory** | [View on Etherscan](https://sepolia.etherscan.io/address/0x70eC86ce6e419dDed203Da368db473482dFd0D6e#code) |
+| **Example Campaign** | [View on Etherscan](https://sepolia.etherscan.io/address/0x8c70e031BEB30a62aba1cf161d28b55B11A16Ec6#code) |
+| **Compiler** | Solidity 0.8.34 |
+
+**Features**
+- A factory that creates separate campaigns
+- Minimum contribution, funding goal and deadline
+- Refunds if the goal is missed
+- Spending requests approved by contributors, weighted by the amount given
+
+**Testing:** 5 Foundry fuzz tests, each run with 1,000 random inputs.
+
+**Limitations:** someone who supplies more than half the money controls the vote, and funds stay stuck if the manager disappears after the goal is reached.
+
+See the [project README](./crowdfunding/README.md) for details.
+
+---
+
 ## Getting Started
 
-### Run the first three projects in Remix
+### Run the Remix projects
 1. Open [Remix IDE](https://remix.ethereum.org) and create a new `.sol` file with the contract source.
 2. In the **Solidity Compiler** tab, select the version noted for the project and click **Compile**.
 3. In **Deploy & Run Transactions**, set the environment to **Injected Provider - MetaMask** and switch MetaMask to **Sepolia**.
-4. Enter the constructor arguments, add ETH if the constructor is payable (Escrow), and click **Deploy**.
+4. Enter the constructor arguments, add ETH if the constructor is payable (Escrow), and click **Deploy**. For Crowdfunding, deploy `CampaignFactory`, then call `createCampaign`.
 
 ### Test the NFT Marketplace with Foundry
 Install [Foundry](https://getfoundry.sh), then run these from the repository folder:
@@ -167,6 +193,15 @@ Install [Foundry](https://getfoundry.sh), then run these from the repository fol
 ```bash
 cd nft-market
 forge install OpenZeppelin/openzeppelin-contracts foundry-rs/forge-std
+forge test -vv
+```
+
+### Test Crowdfunding with Foundry
+From the repository folder:
+
+```bash
+cd crowdfunding
+forge install foundry-rs/forge-std
 forge test -vv
 ```
 
