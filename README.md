@@ -1,6 +1,7 @@
-# Ethereum Smart Contract Projects (Sepolia Testnet)
 
-A collection of Solidity smart contracts built in Remix IDE and deployed to the Ethereum Sepolia testnet. Each project explores a different core pattern: token standards, ETH custody, and multi-party payments.
+# Ethereum Smart Contract Projects
+
+A collection of Solidity smart contracts. Each project explores a different core pattern: token standards, ETH custody, multi-party payments and NFT trading. The first three were built in Remix IDE and deployed to the Ethereum Sepolia testnet; the NFT marketplace is built and tested with Foundry.
 
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.x-363636?logo=solidity)
 ![Network](https://img.shields.io/badge/Network-Sepolia-627EEA?logo=ethereum&logoColor=white)
@@ -14,6 +15,7 @@ A collection of Solidity smart contracts built in Remix IDE and deployed to the 
 | [Starter Token (STK)](#1-starter-token-stk--erc-20) | ERC-20 token, initial minting, transfers | [`0x5552...6aeC`](https://testnet.routescan.io/address/0x5552f466657F25d24Ca8CD8734da1079F57A6aeC/contract/11155111/code) | Deployed |
 | [ETH Vault](#2-eth-vault) | Payable functions, balance tracking, ownership | [`0x7F23...A50c`](https://sepolia.etherscan.io/address/0x7F23e8Fd5E01c7251CbFE6259FB5fBFEa81fA50c#code) | Deployed |
 | [Escrow](#3-escrow) | Three-party escrow with fees, deadline and dispute resolution | [`0xA3c6...49f1`](https://sepolia.etherscan.io/address/0xA3c6ead35cB470c390DF5A538225D500289949f1#code) | Deployed |
+| [NFT Marketplace](#4-nft-marketplace) | ERC-721, listings, auctions, royalties, fuzz testing | [Source](./nft-market) | Tested locally, not deployed |
 
 ---
 
@@ -127,13 +129,46 @@ The contract was verified on Etherscan with the Standard JSON Input method, beca
 
 ---
 
+## 4. NFT Marketplace
+
+Mint NFTs, sell them at a fixed price or auction them. Built with help from an AI assistant (Claude).
+
+| Contract | Purpose |
+|---|---|
+| `MarketNFT.sol` | ERC-721 minting, metadata URIs and ERC-2981 royalties |
+| `NFTMarketplace.sol` | Listings, auctions, fees and withdrawals |
+
+**Features**
+- Fixed-price listings that can be bought or cancelled
+- Timed auctions lasting 1 hour to 30 days
+- 5% creator royalty on sales made through this marketplace
+- 2.5% marketplace fee (maximum 10%) and 0.025 ETH listing fee (maximum 0.1 ETH)
+- Sellers, creators and outbid bidders withdraw their own ETH
+
+**Testing:** 6 Foundry fuzz tests, each run with 1,000 random inputs.
+
+**Limitations:** bids can rise by 1 wei, late bids do not extend auctions, sellers cannot cancel auctions, and only `MarketNFT` tokens are supported.
+
+See the [project README](./nft-market/README.md) for details.
+
+---
+
 ## Getting Started
 
-### Run any contract in Remix
+### Run the first three projects in Remix
 1. Open [Remix IDE](https://remix.ethereum.org) and create a new `.sol` file with the contract source.
 2. In the **Solidity Compiler** tab, select the version noted for the project and click **Compile**.
 3. In **Deploy & Run Transactions**, set the environment to **Injected Provider - MetaMask** and switch MetaMask to **Sepolia**.
 4. Enter the constructor arguments, add ETH if the constructor is payable (Escrow), and click **Deploy**.
+
+### Test the NFT Marketplace with Foundry
+Install [Foundry](https://getfoundry.sh), then run these from the repository folder:
+
+```bash
+cd nft-market
+forge install OpenZeppelin/openzeppelin-contracts foundry-rs/forge-std
+forge test -vv
+```
 
 ### Get Sepolia test ETH
 Use a Sepolia faucet such as the [Google Cloud Web3 faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) or the [Alchemy Sepolia faucet](https://www.alchemy.com/faucets/ethereum-sepolia).
@@ -142,13 +177,13 @@ Use a Sepolia faucet such as the [Google Cloud Web3 faucet](https://cloud.google
 
 - **Language:** Solidity
 - **Libraries:** OpenZeppelin Contracts
-- **Tooling:** Remix IDE, MetaMask
+- **Tooling:** Remix IDE, MetaMask, Foundry
 - **Network:** Ethereum Sepolia Testnet
 - **Explorers:** Etherscan, Routescan
 
 ## Disclaimer
 
-These contracts are educational projects deployed on a testnet. They have not been professionally audited and should not be used with real funds on mainnet.
+These contracts are educational projects for testnet and local use. They have not been professionally audited and should not be used with real funds on mainnet.
 
 ## License
 
